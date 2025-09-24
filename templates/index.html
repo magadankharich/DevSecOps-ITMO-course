@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+
+{% block title %}Список задач - Task Manager{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1>Мои задачи</h1>
+    <a href="{{ url_for('add_task') }}" class="btn btn-primary">Добавить задачу</a>
+</div>
+
+<div class="row mb-3">
+    <div class="col-md-4">
+        <div class="card text-center">
+            <div class="card-body">
+                <h5 class="card-title">Всего задач</h5>
+                <p class="card-text display-6" id="total-tasks">{{ tasks|length }}</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card text-center">
+            <div class="card-body">
+                <h5 class="card-title">Выполнено</h5>
+                <p class="card-text display-6 text-success" id="completed-tasks">
+                    {{ tasks|selectattr("completed")|list|length }}
+                </p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card text-center">
+            <div class="card-body">
+                <h5 class="card-title">В работе</h5>
+                <p class="card-text display-6 text-warning" id="pending-tasks">
+                    {{ tasks|rejectattr("completed")|list|length }}
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% if tasks %}
+    <div class="row">
+        {% for task in tasks %}
+        <div class="col-md-6 mb-3">
+            <div class="card {{ 'border-success' if task.completed else '' }}">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h6 class="mb-0 {{ 'text-decoration-line-through text-muted' if task.completed else '' }}">
+                        {{ task.title }}
+                    </h6>
+                    <span class="badge {{ 'bg-success' if task.completed else 'bg-warning' }}">
+                        {{ 'Выполнена' if task.completed else 'В работе' }}
+                    </span>
+                </div>
+                <div class="card-body">
+                    {% if task.description %}
+                        <p class="card-text {{ 'text-muted' if task.completed else '' }}">
+                            {{ task.description }}
+                        </p>
+                    {% endif %}
+                    <small class="text-muted">
+                        Создана: {{ task.created_at.strftime('%d.%m.%Y %H:%M') }}
+                        {% if task.updated_at != task.created_at %}
+                            <br>Обновлена: {{ task.updated_at.strftime('%d.%m.%Y %H:%M') }}
+                        {% endif %}
+                    </small>
+                </div>
+                <div class="card-footer">
+                    <div class="btn-group" role="group">
+                        <a href="{{ url_for('toggle_task', task_id=task.id) }}" 
+                           class="btn btn-sm {{ 'btn-outline-warning' if task.completed else 'btn-outline-success' }}">
+                            {{ 'Отменить' if task.completed else 'Выполнить' }}
+                        </a>
+                        <a href="{{ url_for('edit_task', task_id=task.id) }}" class="btn btn-sm btn-outline-primary">
+                            Редактировать
+                        </a>
+                        <a href="{{ url_for('delete_task', task_id=task.id) }}" 
+                           class="btn btn-sm btn-outline-danger"
+                           onclick="return confirm('Вы уверены, что хотите удалить эту задачу?')">
+                            Удалить
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+{% else %}
+    <div class="text-center mt-5">
+        <h3 class="text-muted">Пока нет задач</h3>
+        <p class="text-muted">Создайте свою первую задачу!</p>
+        <a href="{{ url_for('add_task') }}" class="btn btn-primary btn-lg">Добавить задачу</a>
+    </div>
+{% endif %}
+{% endblock %}

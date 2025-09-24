@@ -1,0 +1,57 @@
+/* Кастомные стили для Task Manager */
+
+body {
+    background-color: #f8f9fa;
+}
+
+.card {
+    transition: transform 0.2s;
+    border-radius: 10px;
+}
+
+.card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.navbar-brand {
+    font-weight: bold;
+}
+
+.btn {
+    border-radius: 6px;
+}
+
+.alert {
+    border-radius: 8px;
+}
+
+.card-header h6 {
+    font-size: 1.1rem;
+}
+
+.display-6 {
+    font-weight: bold;
+}
+
+/* Анимация для статистик */
+.card-text.display-6 {
+    transition: all 0.3s ease;
+}
+
+/* Стили для выполненных задач */
+.text-decoration-line-through {
+    text-decoration: line-through !important;
+}
+
+/* Отзывчивый дизайн */
+@media (max-width: 768px) {
+    .btn-group {
+        flex-direction: column;
+    }
+    
+    .btn-group .btn {
+        margin-bottom: 5px;
+        border-radius: 6px !important;
+    }
+}
