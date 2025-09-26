@@ -119,3 +119,24 @@ python app.py
 
 Для остановки сервера нажмите `Ctrl+C` в терминале.
 
+# Лабораторная работа 2 - Управление исходным кодом
+
+## Добавление секретов
+
+*В app.py:*
+`***REMOVED***`
+
+*В notsecret.txt:*
+`goofy_token=hafbajbfkjafknfq78139heui1f17fbniv9bsjkvnkjnk`
+
+## Проверка Gitleaks
+
+- Задаем паттерн поиска `.gitleaks.toml`
+
+- Выполняем проверку командой `gitleaks git -v`
+
+![gitleaks](attachments/gitleaks.png)
+
+Проверка выявила наличие двух секретов (2/2).
+
+## 
