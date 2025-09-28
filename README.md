@@ -124,7 +124,7 @@ python app.py
 ## Добавление секретов
 
 *В app.py:*
-`***REMOVED***`
+`DEMO_SECRET="demo_123e4567-r33h-12d3-a456-426614174123"`
 
 *В notsecret.txt:*
 `goofy_token=hafbajbfkjafknfq78139heui1f17fbniv9bsjkvnkjnk`
@@ -139,4 +139,26 @@ python app.py
 
 Проверка выявила наличие двух секретов (2/2).
 
-## 
+## git-filter-repo
+
+Секрет в файле `notsecret.txt` полностью удалим командой:
+
+```
+git filter-repo --path notsecret.txt --invert-paths --force
+```
+
+После этого gitleaks показывает, что остался только один секрет:
+![gitleaks-1](attachments/gitleaks-1.png)
+
+Создадим файл secrets-removed.txt со строкой, которую хотим удалить:
+
+`DEMO_SECRET="demo_123e4567-r33h-12d3-a456-426614174123"`
+
+Выполним команду:
+```
+git filter-repo --force --replace-text secrets-removed.txt
+```
+
+Выполняем проверку после: 
+![gitleaks-2](attachments/gitleaks-2.png)
+
