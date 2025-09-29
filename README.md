@@ -162,3 +162,25 @@ git filter-repo --force --replace-text secrets-removed.txt
 Выполняем проверку после: 
 ![gitleaks-2](attachments/gitleaks-2.png)
 
+## pre-commit
+
+Создаем файл `.pre-commit-config.yaml`:
+
+```repos:
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: "latest"
+    hooks:
+      - id: gitleaks
+        args: ["--config=.gitleaks.toml"]
+```
+
+Устанавливаем хук:
+```
+pre-commit install
+```
+
+После пробуем создать файл с секретом и закоммитить:
+![pre-commit](attachments/pre-commit.png)
+
+## SBOM
+
