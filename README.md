@@ -165,6 +165,9 @@ git filter-repo --force --replace-text secrets-removed.txt
 Выполняем проверку после: 
 ![gitleaks-2](attachments/gitleaks-2.png)
 
+SHA коммита, в котором были убраны секреты: `9912ab20982f3d850690dae18d851eccc7a4807d`
+
+
 ## pre-commit
 
 Создаем файл `.pre-commit-config.yaml`:
@@ -204,15 +207,31 @@ numpy==1.19.5                   # CVE-2021-33430 (buffer overflow)
 
 ## Dependabot
 
-Настраиваем .github/dependabot.yml:
+Настраиваем `.github/dependabot.yml`:
 
 ```
 version: 2
 updates:
   - package-ecosystem: "pip"
-    directory: "/"
+    directory: "/"                 
     schedule:
       interval: "weekly"
-    allow:
-      - dependency-type: all
+    target-branch: "lab2"          
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: "deps"
+    labels:
+      - "dependencies"
 ```
+
+
+
+![dependabot-PR](attachments/dependabot-PR.png)
+
+Если честно, не совсем понял, как он работает и где должен находиться конфиг:
+
+Сначала запушил конфиг в ветку `lab2`, только потом уже при включении нужных настроек в репозитории понял, что конфиг должен лежать в дефолтной ветке и смотреть состояние он будет только в `main`. 
+Как я понял, он действительно смотрит состояние `requests.txt` в `main`, т.к. в разделе security алерты создаются из коммитов в мейне. Поле `target-branch`, в свою очередь, определяет в какую ветку будет открыт PR.
+По сути конфиг файл не нужен в `lab2`. Также почему-то PR не открывался очень долго...
+
+Если есть возможность, проясните, пожалуйста, как-то эту ситуацию 
