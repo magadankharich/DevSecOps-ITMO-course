@@ -3,4 +3,4 @@ Flask-SQLAlchemy==3.0.5
 Werkzeug==2.3.7
 cryptography==3.4.8             # CVE-2023-23931 (memory corruption)
 PyYAML==5.4.1                   # CVE-2020-14343 (arbitrary code execution)
-numpy==1.19.5                   # CVE-2021-33430 (buffer overflow)
+numpy==2.0.2                   # CVE-2021-33430 (buffer overflow)
