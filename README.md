@@ -129,6 +129,8 @@ python app.py
 *В notsecret.txt:*
 `goofy_token=hafbajbfkjafknfq78139heui1f17fbniv9bsjkvnkjnk`
 
+![github-diff](attachments/github-diff.png)
+
 ## Проверка Gitleaks
 
 - Задаем паттерн поиска `.gitleaks.toml`
@@ -138,6 +140,7 @@ python app.py
 ![gitleaks](attachments/gitleaks.png)
 
 Проверка выявила наличие двух секретов (2/2).
+
 
 ## git-filter-repo
 
@@ -184,3 +187,32 @@ pre-commit install
 
 ## SBOM
 
+Генерируем SBOM командой:
+```
+venv/bin/cyclonedx-py requirements requirements.txt -o sbom.xml --of xml
+```
+
+## requirements.txt
+
+В requirements.txt добавляем неиспользуемые библиотеки с CVE:
+
+```
+cryptography==3.4.8             # CVE-2023-23931 (memory corruption)
+PyYAML==5.4.1                   # CVE-2020-14343 (arbitrary code execution)
+numpy==1.19.5                   # CVE-2021-33430 (buffer overflow)
+```
+
+## Dependabot
+
+Настраиваем .github/dependabot.yml:
+
+```
+version: 2
+updates:
+  - package-ecosystem: "pip"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    allow:
+      - dependency-type: all
+```
