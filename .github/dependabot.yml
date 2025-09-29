@@ -1,8 +1,12 @@
 version: 2
 updates:
   - package-ecosystem: "pip"
-    directory: "/"
+    directory: "/"                 
     schedule:
       interval: "weekly"
-    allow:
-      - dependency-type: all
+    target-branch: "lab2"          
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: "deps"
+    labels:
+      - "dependencies"
