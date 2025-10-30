@@ -4,11 +4,13 @@ from datetime import datetime
 import os
 
 app = Flask(__name__)
-app.config['SECRET_KEY'] = 'your-secret-key-change-in-production'
-app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///tasks.db'
+
+app.config['SECRET_KEY'] = os.environ.get('SECRET_KEY')
+app.config['SQLALCHEMY_DATABASE_URI'] =  os.environ.get('DATABASE_URL')
 app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
 
 db = SQLAlchemy(app)
+
 
 # Модель задачи
 class Task(db.Model):
@@ -22,11 +24,13 @@ class Task(db.Model):
     def __repr__(self):
         return f'<Task {self.title}>'
 
+
 # Главная страница - список задач
 @app.route('/')
 def index():
     tasks = Task.query.order_by(Task.created_at.desc()).all()
     return render_template('index.html', tasks=tasks)
+
 
 # Создание новой задачи
 @app.route('/add', methods=['GET', 'POST'])
@@ -46,6 +50,7 @@ def add_task():
         return redirect(url_for('index'))
     
     return render_template('add_task.html')
+
 
 # Редактирование задачи
 @app.route('/edit/<int:task_id>', methods=['GET', 'POST'])
@@ -67,6 +72,7 @@ def edit_task(task_id):
     
     return render_template('edit_task.html', task=task)
 
+
 # Переключение статуса задачи (выполнена/не выполнена)
 @app.route('/toggle/<int:task_id>')
 def toggle_task(task_id):
@@ -75,6 +81,7 @@ def toggle_task(task_id):
     task.updated_at = datetime.utcnow()
     db.session.commit()
     return redirect(url_for('index'))
+
 
 # Удаление задачи
 @app.route('/delete/<int:task_id>')
@@ -85,7 +92,8 @@ def delete_task(task_id):
     flash('Задача удалена!', 'info')
     return redirect(url_for('index'))
 
-# API для получения статистики (для демонстрации API)
+
+# API для получения статистики
 @app.route('/api/stats')
 def get_stats():
     total_tasks = Task.query.count()
@@ -99,8 +107,29 @@ def get_stats():
     })
 
 
+# Health check endpoint
+@app.route('/health')
+def health():
+    try:
+        db.session.execute('SELECT 1')
+        return jsonify({
+            'status': 'healthy',
+            'database': 'connected',
+            'database_url': database_url.replace(db_password, '***')  # скрыть пароль в логах
+        }), 200
+    except Exception as e:
+        return jsonify({
+            'status': 'unhealthy',
+            'error': str(e)
+        }), 500
+
 
 if __name__ == '__main__':
     with app.app_context():
-        db.create_all()
+        try:
+            db.create_all()
+            print(f"✓ Database connected: {database_url.split('@')[1]}")
+        except Exception as e:
+            print(f"✗ Database connection failed: {e}")
+    
     app.run(debug=True, host='0.0.0.0', port=5000)
