@@ -33,8 +33,15 @@ class Task(db.Model):
         onupdate=datetime.utcnow,
     )
 
-    def __repr__(self):
+    def __repr__(self) -> str:
         return f'<Task {self.title}>'
+
+
+# Healthcheck
+@app.route('/healthcheck')
+def healthcheck():
+    """healthcheck endpoint"""
+    return jsonify({'status': 'ok'}), 200
 
 
 # Главная страница - список задач
