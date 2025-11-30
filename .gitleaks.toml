@@ -1,0 +1,17 @@
+title = "Lab gitleaks config"
+
+[[rules]]
+id = "demo-secret"
+description = "Демо секрет из условия"
+regex = '''demo*'''
+keywords = ["DEMO_SECRET"]
+
+[[rules]]
+id = "custom-secrets-combined"
+description = "Поиск секретов вне условия"
+regex = '''((\w*token\w*)\s*=\s*([a-zA-Z0-9]{20,}))'''
+keywords = ["token"]
+
+[allowlist]
+paths = ["README.md"]
+
