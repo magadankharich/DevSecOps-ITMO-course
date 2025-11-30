@@ -1,0 +1,34 @@
+name: CI pipeline
+
+on:
+  push:
+    branches:
+      - main     
+  pull_request:
+    branches:
+      - main     
+  schedule:
+    - cron: '0 0 * * 5'  
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+
+      - name: Setup Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: |
+          pip install flake8 pytest
+
+      - name: Run flake8
+        run: |
+          flake8 .
+      
+      - name: Run pytest
+        run: |
+          pytest
